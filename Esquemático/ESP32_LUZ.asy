@@ -9,7 +9,7 @@ TEXT 16 -16 Left 1 3V3
 TEXT -16 80 Left 1 GND
 TEXT -96 48 Left 2 ESP32 DevKit
 WINDOW 0 -128 -80 Left 2
-WINDOW 3 -128 144 Left 2
+WINDOW 3 0 0 Invisible 2
 SYMATTR Prefix X
 SYMATTR Value ESP32_LUZ
 SYMATTR Description ESP32 DevKit (so pinos usados) - estacao de luminosidade
