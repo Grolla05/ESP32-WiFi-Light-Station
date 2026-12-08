@@ -8,3 +8,9 @@ build/
 *.exe
 __pycache__/
 .pytest_cache/
+
+# Saídas do LTspice (geradas ao simular)
+Esquemático/*.log
+Esquemático/*.raw
+Esquemático/*.net
+Esquemático/*.op.raw
