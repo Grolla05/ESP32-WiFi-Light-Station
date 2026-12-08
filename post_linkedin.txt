@@ -1,0 +1,22 @@
+Comecei uma série de projetos com ESP32, e o primeiro é uma estação de luminosidade Wi-Fi. 💡
+
+A ideia: um LDR ligado ao ESP32 mede a luz do ambiente, mostra o valor numa tela OLED e serve uma página web que se atualiza sozinha. É só abrir http://luz.local no celular, sem precisar descobrir o IP.
+
+O que tem no projeto:
+• LDR + resistor de 10 kΩ em divisor de tensão, lido no ADC com a calibração de fábrica do chip
+• Média móvel de 10 amostras para tirar o ruído da leitura
+• Servidor web no próprio ESP32 com página HTML embutida e uma API JSON (/api/lux) consultada a cada segundo
+• mDNS para acessar pelo nome luz.local
+• Calibração de 2 pontos pela página (escuro = 0 %, claro = 100 %), salva na flash
+• OLED com a porcentagem, a faixa (penumbra, ambiente, claro...) e uma barra
+• Lógica separada do hardware, com 25 testes automatizados (Unity)
+• CI no GitHub Actions: roda os testes e compila o firmware para ESP32 a cada push
+• Esquemático no LTspice com simulação da tensão do divisor do escuro ao pleno sol
+
+O que mais me chamou atenção: o ESP32 tem dois conversores analógicos, e o ADC2 simplesmente para de funcionar quando o Wi-Fi está ligado. Por isso o LDR fica no GPIO34, que é do ADC1.
+
+Código e esquemático no GitHub: https://github.com/Grolla05/ESP32-WiFi-Light-Station
+
+[adicionar foto/vídeo da montagem]
+
+#ESP32 #Arduino #IoT #Embedded #Sensores #WebServer #EngenhariaDeControleEAutomação #Maker #Portfólio
